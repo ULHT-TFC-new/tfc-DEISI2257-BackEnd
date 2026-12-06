@@ -15,15 +15,26 @@ Planeamento até à 1ª entrega intercalar. Será revisto após cada reunião co
 | 05/10 – 20/10 | Finalizar o inquérito com os outros grupos e validá-lo com o orientador | Concluído |
 | 21/10 – 06/11 | Divulgar o inquérito e recolher respostas | Concluído (60 respostas) |
 | 28/10 – 31/10 | Rever a lista de processos com as indicações da Reunião 5 | Concluído (questões em aberto por esclarecer) |
-| 28/10 – 04/12 | Mockups das páginas principais (candidaturas, seleção e avaliações) | Em curso (DEISI2256; apresentados na Reunião 9, com ajustes a fazer) |
+| 28/10 – 04/12 | Mockups das páginas principais (candidaturas, seleção e avaliações) | Concluído (DEISI2256; validados na Reunião 10, com correções mínimas) |
 | 04/11 – 13/11 | Rever a lista de processos com as indicações da Reunião 6 | Concluído (ajustes da Reunião 7 em curso) |
 | 09/11 – 15/11 | Análise exploratória dos resultados | Concluído |
-| 09/11 – 29/11 | Levantamento de requisitos, use cases, user stories e modelo de dados | Em curso (modelo de dados feito; casos de uso feitos pelo DEISI2256, a rever com as Reuniões 8 e 9; user stories por fazer) |
+| 09/11 – 29/11 | Levantamento de requisitos, use cases, user stories e modelo de dados | Concluído (modelo de dados e user stories vistos na Reunião 10; casos de uso do DEISI2256 a rever com o novo critério de prioridade) |
 | 11/11 – 29/11 | Proposta de arquitetura (frontend, backend e integração com o GitHub) e primeiro "Hello World" | Em curso (backend em Django; integração com o frontend feita; a ajustar à plataforma de publicação) |
 | 16/11 – 29/11 | Configuração do ambiente (contentores Docker) | Concluído (base de dados e backend) |
-| 11/11 – 06/12 | Redação do relatório da 1ª entrega e gravação do vídeo (máx. 2 min) | Por iniciar |
+| 11/11 – 06/12 | Redação do relatório da 1ª entrega e gravação do vídeo (máx. 2 min) | Relatório concluído e enviado ao orientador a 06/12; vídeo em curso |
 | **06/12** | **Envio do relatório ao orientador (1 semana de antecedência)** | — |
 | **13/12** | **1ª entrega intercalar** | — |
+
+### Planeamento do desenvolvimento
+
+Ordem proposta pelo orientador a 04/12 e aceite em conjunto com o DEISI2256: dar prioridade ao que ainda pode ser usado no presente ano letivo (entregas e avaliação), para fazer testes em cenário real, em vez de seguir a ordem cronológica das fases do TFC.
+
+| Prioridade | Módulo | Período |
+|---|---|---|
+| 1 | Base e importação: configuração do ano letivo e importação dos dados da plataforma atual | dezembro a janeiro |
+| 2 | Entregas e avaliação, com a integração do DEISI2258 | fevereiro a março (pronto na 2ª entrega, 04/04) |
+| 3 | Resultados, acompanhamento e reporting; testes funcionais e versão Beta em paralelo com a plataforma atual | abril a maio |
+| 4 | Propostas, candidaturas e atribuição | fim de maio, ou TFC de continuidade |
 
 ### Marcos do ano letivo
 
@@ -81,7 +92,7 @@ Planeamento até à 1ª entrega intercalar. Será revisto após cada reunião co
 | 17/11/2026 | Teste do backend com Docker | Contentores a funcionar no computador do aluno; painel de administração com os dados de demonstração |
 | 18/11/2026 | Correção de uma regra da lista de candidaturas | Uma candidatura que volta à lista fica na última posição; 15 testes automáticos |
 | 18/11/2026 | Integração do frontend do DEISI2256 com a API do backend | Lista de propostas e filtros (pesquisa, curso, tecnologia e orientador) a partir da API |
-| 18/11/2026 | Envio ao orientador, por email, do modelo de dados e do backend para revisão | Resposta do orientador: "Muito bom! Relatório antes da sessão é 'muito à frente'" |
+| 18/11/2026 | Envio ao orientador, por email, do modelo de dados e do backend para revisão | Modelo de dados e backend aprovados pelo orientador |
 | 18/11/2026 | Reunião com o orientador | Ver Reunião 8 |
 | 19/11/2026 | Envio ao orientador do link do commit com as notas da Reunião 8 | — |
 | 23/11/2026 | Inscrição nas apresentações | A apresentação é feita em conjunto com o DEISI2256 |
@@ -89,6 +100,13 @@ Planeamento até à 1ª entrega intercalar. Será revisto após cada reunião co
 | 25/11/2026 | Feedback do orientador, por email, sobre o modelo de dados | Modelos por área aprovados como abordagem; pedido o modelo global atualizado e a separação entre o modelo de classes e o E-R; aplicar a mesma organização por área aos casos de uso e às atividades; pedido o ponto de situação dos mockups e do relatório |
 | 25/11/2026 | Revisão do modelo de dados com as indicações do orientador | Modelo de classes UML global e por área (tipos UML, sem chaves, enumerações e classes de associação); E-R completo com chaves e restrições, gerado a partir da base de dados; regras de transformação das classes para o E-R; scripts de geração na pasta `ferramentas/` |
 | 25/11/2026 | Reunião com o orientador | Ver Reunião 9 |
+| 01/12/2026 | Casos de uso do DEISI2256 acrescentados ao repositório | `docs/05_casos_de_uso.md` |
+| 02/12/2026 | Reunião com o orientador | Ver Reunião 10 |
+| 03/12/2026 | Envio ao orientador, por email, do planeamento por módulos para validação | Ordem e datas dos módulos propostos no relatório |
+| 04/12/2026 | Resposta do orientador sobre o planeamento | Dar prioridade às entregas e à avaliação, prontas na 2ª entrega, para testes funcionais em abril e maio e uma versão Beta em paralelo com a plataforma atual (eventualmente na 2ª época); propostas, candidaturas e atribuição ficam para último, com importação dos dados da plataforma atual; justificar a opção no capítulo de planeamento |
+| 04/12/2026 | Nova ordem dos módulos aceite com o DEISI2256 | Relatório e apresentação atualizados |
+| 05/12/2026 | Divisão com o DEISI2256 da revisão dos documentos comuns | O DEISI2256 revê o `05_casos_de_uso.md` (prioridades, UC-01.5 Importar dados da plataforma atual e novo nome do UC-03.13, «Anular a atribuição do TFC»); o DEISI2257 revê o `02_processos.md` |
+| 06/12/2026 | Envio do relatório da 1ª entrega ao orientador | — |
 
 ---
 
@@ -476,9 +494,31 @@ Planeamento até à 1ª entrega intercalar. Será revisto após cada reunião co
 #### Próximos passos
 - [ ] Aplicar a nomenclatura proposta → tema → TFC aos processos, ao modelo de dados e à API.
 - [ ] Rever a regra dos grupos no modelo de dados, nos processos e no backend: um aluno pode estar em mais do que um grupo, e as candidaturas dos outros grupos ficam pendentes quando um dos alunos fica com um TFC (com testes).
-- [ ] Descrever a orquestração: como as classes e os módulos trabalham uns com os outros nos fluxos.
+- [x] Descrever a orquestração: como as classes e os módulos trabalham uns com os outros nos fluxos.
 - [ ] Validar a tradução do modelo de classes para o E-R.
 - [ ] Incluir nos casos de uso as chamadas ao módulo de verificação, quando o DEISI2258 definir as interfaces.
 - [ ] Rever os casos de uso (`05_casos_de_uso.md`, do DEISI2256) com as decisões das Reuniões 8 e 9 e organizá-los pelas áreas do modelo de dados; fazer as user stories.
-- [ ] Redigir o relatório da 1ª entrega, terminando com o planeamento por módulos.
+- [x] Redigir o relatório da 1ª entrega, terminando com o planeamento por módulos.
 - [ ] Ajustar os mockups (nomes dos separadores, convites na lista de candidaturas, propostas do aluno) e fazer o da proposta de tema por um grupo (DEISI2256).
+
+---
+
+### Reunião 10 — 02/12/2026
+
+**Tipo:** Reunião com o orientador
+**Participantes:** Prof. Luís Gomes (orientador), Tomás Cruz (DEISI2257) e o aluno do TFC DEISI2256.
+
+#### Pontos discutidos
+
+**Mockups (DEISI2256)**
+- O orientador reviu os mockups e considerou-os corretos; precisam apenas de correções mínimas.
+
+**Modelo de dados e user stories (DEISI2257)**
+- O orientador viu rapidamente o modelo de dados e as user stories e considerou que estavam bem.
+
+#### Decisões
+- Mockups validados, com correções mínimas.
+
+#### Próximos passos
+- [ ] Fazer as correções mínimas aos mockups (DEISI2256).
+- [ ] Enviar o relatório da 1ª entrega ao orientador até 06/12.
