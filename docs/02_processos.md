@@ -57,6 +57,7 @@ O sistema não é um ator. A plataforma executa as regras automáticas (prazos, 
 | P-01.2 | Gerir utilizadores e perfis | Coordenação, Administrador | Registar os alunos inscritos na UC (número, curso, ECTS e UCs concluídas), os docentes (ativos ou inativos) e as entidades externas, e atribuir perfis. |
 | P-01.3 | Gerir cursos e grupos de cursos | Coordenação | Manter a tabela de cursos (por exemplo LEI, LIG e LCD) e de grupos de cursos (por exemplo "LEI + LIG") usada nas propostas e nos perfis de candidato. |
 | P-01.4 | Fechar o ano letivo | Coordenação | Passar os TFC e as propostas do ano para o histórico. O histórico pode ser consultado, mas já não pode ser alterado. |
+| P-01.5 | Importar dados da plataforma atual | Coordenação, Administrador | Trazer para a nova plataforma os dados do ano letivo em curso que já estão na plataforma atual (alunos, docentes, entidades externas, TFC atribuídos e avaliações já feitas), para a nova plataforma poder ser usada nas entregas e na avaliação. |
 
 ### MP-02 — Gestão de propostas
 
@@ -85,7 +86,7 @@ O sistema não é um ator. A plataforma executa as regras automáticas (prazos, 
 | P-03.10 | Atualizar as listas de candidaturas após a atribuição | Coordenação (desencadeado por P-03.9) | Retirar o TFC atribuído das listas dos outros candidatos e subir as candidaturas seguintes. |
 | P-03.11 | Publicar atribuições | Coordenação | Publicar a lista final de TFC atribuídos e dos orientadores. |
 | P-03.12 | Registar desistência | Aluno, Docente (orientador), Coordenação | Registar a desistência de um aluno e libertar o TFC. |
-| P-03.13 | Desatribuir TFC | Docente (orientador), Coordenação | O orientador desfaz a atribuição de um TFC e a coordenação valida. |
+| P-03.13 | Anular a atribuição do TFC | Docente (orientador), Coordenação | O orientador pede a anulação da atribuição de um TFC e a coordenação valida. |
 
 ### MP-04 — Acompanhamento do TFC
 
@@ -166,7 +167,7 @@ stateDiagram-v2
     ACEITE --> PRE_ATRIBUIDA : publicar [com aluno pré-selecionado]
     DISPONIVEL --> ATRIBUIDA : atribuir
     PRE_ATRIBUIDA --> ATRIBUIDA : atribuir
-    ATRIBUIDA --> DISPONIVEL : validar desistência ou desatribuição
+    ATRIBUIDA --> DISPONIVEL : validar desistência ou anulação da atribuição
     DISPONIVEL --> ARQUIVADA : fechar ano letivo
     RECUSADA --> ARQUIVADA : fechar ano letivo
 ```
@@ -204,7 +205,7 @@ stateDiagram-v2
     ATIVA --> CONTEMPLADA : atribuir o TFC ao candidato
     ATIVA --> ENCERRADA : atribuir o TFC a outro candidato
     ATIVA --> ENCERRADA : atribuir outro TFC ao candidato
-    CONTEMPLADA --> ATIVA : validar desatribuição [candidaturas abertas]
+    CONTEMPLADA --> ATIVA : validar anulação da atribuição [candidaturas abertas]
     CONTEMPLADA --> ENCERRADA : validar desistência
 ```
 
@@ -237,7 +238,7 @@ stateDiagram-v2
     EM_CURSO --> ENTREGUE : submeter entrega final
     EM_CURSO --> ADIADO : aprovar adiamento
     ADIADO --> ENTREGUE : submeter entrega final na época de recurso
-    EM_CURSO --> CANCELADO : validar desistência ou desatribuição
+    EM_CURSO --> CANCELADO : validar desistência ou anulação da atribuição
     ENTREGUE --> AVALIADO : confirmar nota final
     AVALIADO --> CONCLUIDO : publicar resultados finais
     CONCLUIDO --> ARQUIVADO : fechar ano letivo
@@ -252,7 +253,7 @@ stateDiagram-v2
 | Entregue | A entrega final foi submetida e aguarda a defesa e a avaliação. |
 | Avaliado | A nota final e a situação foram calculadas e confirmadas pela coordenação. |
 | Concluído | Os resultados finais foram publicados. |
-| Cancelado | O TFC terminou por desistência ou desatribuição. |
+| Cancelado | O TFC terminou por desistência ou anulação da atribuição. |
 | Arquivado | Passou para o histórico no fecho do ano letivo. |
 
 ## 5. Descrição detalhada (nível micro)
@@ -308,6 +309,19 @@ Os processos de MP-04 e MP-08, a constituição do júri (P-06.4), o agendamento
 - **Exceções:** existem pendências → a plataforma avisa e a coordenação decide se fecha o ano na mesma.
 - **Pós-condições:** o ano letivo fica fechado; os TFC ficam no estado Arquivado e as propostas não atribuídas no estado Arquivada; os dados do ano podem ser consultados, mas não alterados.
 - **Regras:** a plataforma guarda os dados de todos os anos letivos (Reunião 5, 28/10); o fecho do ano letivo passa os dados para um histórico consultável (Reunião 6, 04/11).
+
+**P-01.5 Importar dados da plataforma atual** — *Coordenação, Administrador*
+- **Evento:** entrada em uso da nova plataforma, antes da abertura das entregas na nova plataforma.
+- **Pré-condições:** utilizador com perfil Coordenação ou Administrador; ano letivo criado (P-01.1); cursos e grupos de cursos registados (P-01.3); ficheiro de exportação da plataforma atual disponível.
+- **Fluxo:**
+  1. O ator escolhe o ficheiro de exportação da plataforma atual.
+  2. A plataforma lê os dados: alunos (número, curso, ECTS e UCs concluídas), docentes, entidades externas, inscrições na UC de TFC, TFC atribuídos (com os alunos, o orientador e o coorientador) e avaliações já feitas.
+  3. A plataforma verifica o formato, os duplicados e as referências (por exemplo, um curso ou um docente que não existe) e mostra um resumo: registos novos, registos a atualizar e registos com erro.
+  4. O ator confirma.
+  5. A plataforma guarda os dados e regista a importação.
+- **Exceções:** ficheiro com formato inválido → nada é importado; linhas com erro → não são importadas e ficam listadas, e o ator decide se importa as restantes; importação repetida → os registos que já existem são atualizados, sem duplicar.
+- **Pós-condições:** os alunos, os docentes e as entidades externas ficam registados com o perfil certo; os TFC do ano ficam no estado Em curso, com os alunos e os orientadores; as avaliações anteriores ficam disponíveis para consulta; a importação fica registada (data, utilizador e número de registos).
+- **Regras:** a plataforma é construída de raiz, sem reaproveitar o código da atual (Reunião 7, 11/11), mas os dados do ano em curso são importados, para dar prioridade às entregas e à avaliação (planeamento por módulos, proposto pelo orientador a 04/12); a importação não duplica registos; até à versão Beta, a plataforma atual continua a ser a de referência. O formato de exportação da plataforma atual ainda não está definido.
 
 ### 5.2 MP-02 — Gestão de propostas
 
@@ -451,7 +465,7 @@ sequenceDiagram
   4. A plataforma regista a troca.
 - **Exceções:** TFC B já está na lista, indisponível ou atribuído → não troca e mantém o TFC A; fase fechada → só consulta.
 - **Pós-condições:** a candidatura ao TFC A fica Cancelada (substituída); a candidatura ao TFC B fica na mesma posição, com a data e a hora da troca, Ativa se for individual ou Pendente de confirmação se for em grupo; o número de candidaturas não muda.
-- **Regras:** só durante a fase de candidaturas; um TFC atribuído não pode ser trocado sem ser primeiro desatribuído (P-03.13) (orientador, email de 01/11). Ver a questão 2 da secção 6.
+- **Regras:** só durante a fase de candidaturas; um TFC atribuído não pode ser trocado sem anular primeiro a atribuição (P-03.13) (orientador, email de 01/11). Ver a questão 2 da secção 6.
 
 **P-03.6 Cancelar candidatura** — *Aluno (submissor, se for grupo)*
 - **Evento:** o aluno quer retirar uma candidatura.
@@ -571,15 +585,15 @@ sequenceDiagram
     P->>P: TFC passa a Cancelado e proposta a Disponível
 ```
 
-**P-03.13 Desatribuir TFC** — *Docente (orientador), Coordenação*
+**P-03.13 Anular a atribuição do TFC** — *Docente (orientador), Coordenação*
 - **Evento:** o orientador pede para desfazer a atribuição de um TFC.
 - **Pré-condições:** TFC Em curso.
 - **Fluxo:**
-  1. O orientador pede a desatribuição e indica o motivo.
+  1. O orientador pede a anulação da atribuição e indica o motivo.
   2. A coordenação valida.
 - **Exceções:** a coordenação não valida → a atribuição mantém-se.
 - **Pós-condições:** o TFC fica Cancelado e o histórico é guardado; a proposta volta a Disponível; com a fase de candidaturas aberta, a candidatura do aluno volta a Ativa e pode ser alterada (P-03.4 a P-03.6); o aluno, o orientador e a coordenação são notificados.
-- **Regras:** um TFC atribuído só pode ser alterado depois de ser desatribuído; a desatribuição é pedida pelo orientador e validada pela coordenação (orientador, email de 01/11). Ao contrário da desistência (P-03.12), não é pedida pelo aluno.
+- **Regras:** um TFC atribuído só pode ser alterado depois de anulada a atribuição; a anulação é pedida pelo orientador e validada pela coordenação (orientador, email de 01/11). Ao contrário da desistência (P-03.12), não é pedida pelo aluno.
 
 ### 5.4 MP-05 — Submissão de entregáveis
 
