@@ -43,9 +43,9 @@ Cada ficha tem sempre os mesmos campos:
 | Aluno | Inscrito na UC de TFC; trabalha sozinho ou em grupo de 2. Num grupo, o **submissor** cria e altera as candidaturas e o **colega** confirma-as | UC-02.1, 02.3, 03.1 a 03.6, 03.12, 04.1, 04.3, 05.1, 05.3, 09.1, 09.2 |
 | Docente | Do DEISI. Em cada TFC tem uma função: proponente, orientador, coorientador ou jurado | UC-02.1, 02.3, 02.6, 03.7, 03.8, 03.13, 04.1, 04.2, 05.2, 06.6, 09.1, 09.2 |
 | Proponente externo | Empresa ou instituição, ou docente de outro departamento | UC-02.1, 02.3, 03.7 |
-| Coordenação | Coordenação de TFC | UC-01.1 a 01.4, 02.2, 02.4, 03.7, 03.9, 03.11, 06.1 a 06.5, 06.7, 07.1 a 07.3, 08.1, 08.2, 09.3 |
+| Coordenação | Coordenação de TFC | UC-01.1 a 01.5, 02.2, 02.4, 03.7, 03.9, 03.11, 06.1 a 06.5, 06.7, 07.1 a 07.3, 08.1, 08.2, 09.3 |
 | Organização de seminários | Regista as presenças | UC-08.1 |
-| Administrador | Gestão técnica | UC-01.2 |
+| Administrador | Gestão técnica | UC-01.2, 01.5 |
 | Plataforma | Ações automáticas (prazos, validações, cálculos, notificações). Não é um ator (secção 1 de 02); aparece só para identificar quem executa os casos de uso automáticos | UC-02.7, 03.10, 09.4 |
 | Agente de verificação (DEISI2258) | Sistema externo que corre no GitHub e verifica os entregáveis. É **ator secundário**: não inicia casos de uso da plataforma, mas fornece o resultado da verificação | UC-04.1, UC-05.3 (secundário) |
 
@@ -297,7 +297,7 @@ Prop@{ type: package }
 systemBoundary Ori["Como orientador"]
     d4("UC-05.2\nValidar relatório")
     d5("UC-04.1\nRegistar atividades")
-    d6("UC-03.13\nPedir desatribuição")
+    d6("UC-03.13\nPedir a anulação da atribuição")
     d7("UC-09.2\nVer avaliações dos seus TFC")
 end
 Ori@{ type: package }
@@ -325,6 +325,7 @@ systemBoundary Ano["Ano letivo"]
     c1("UC-01.1\nDefinir calendário")
     c2("UC-01.2 / UC-01.3\nGerir utilizadores e cursos")
     c3("UC-01.4\nFechar o ano letivo")
+    c12("UC-01.5\nImportar dados da plataforma atual")
 end
 Ano@{ type: package }
 systemBoundary Prop["Propostas e atribuição"]
@@ -355,6 +356,7 @@ CD -- c8
 CD -- c9
 CD -- c10
 CD -- c11
+CD -- c12
 ```
 
 **Restantes atores**
@@ -370,68 +372,77 @@ systemBoundary Out["Plataforma de gestão de TFC"]
     e2("UC-03.7\nSelecionar candidatos")
     o1("UC-08.1\nRegistar presenças")
     ad1("UC-01.2\nGerir utilizadores")
+    ad2("UC-01.5\nImportar dados da plataforma atual")
 end
 Out@{ type: package }
 PE -- e1
 PE -- e2
 OS -- o1
 AD -- ad1
+AD -- ad2
 ```
 
 A secção 4 tem a lista completa e as secções 5 a 8 têm o detalhe, por grupo funcional.
 
 ## 4. Lista de casos de uso
 
-| UC | Grupo | Nome | Ator principal | Prioridade para a 1.ª entrega |
-|---|---|---|---|---|
-| UC-01.1 | A | Definir calendário | Coordenação | Alta |
-| UC-01.2 | A | Gerir utilizadores e perfis | Coordenação, Administrador | Alta |
-| UC-01.3 | A | Gerir cursos e grupos de cursos | Coordenação | Média |
-| UC-01.4 | A | Fechar o ano letivo | Coordenação | Baixa |
-| UC-02.1 | A | Submeter proposta | Docente, Aluno, Proponente externo | Alta |
-| UC-02.2 | A | Validar proposta | Coordenação | Alta |
-| UC-02.3 | A | Rever proposta | Docente, Aluno, Proponente externo | Média |
-| UC-02.4 | A | Publicar proposta | Coordenação | Alta |
-| UC-02.5 | A | Consultar propostas | Todos | Alta |
-| UC-02.6 | A | Alterar proposta disponível | Docente (proponente) | Média |
-| UC-02.7 | A | Atualizar propostas disponíveis | Plataforma | Alta |
-| UC-03.1 | A | Submeter candidatura individual | Aluno | Alta |
-| UC-03.2 | A | Submeter candidatura em grupo | Aluno (submissor) | Alta |
-| UC-03.3 | A | Confirmar candidatura em grupo | Aluno (colega) | Alta |
-| UC-03.4 | A | Alterar a prioridade de uma candidatura | Aluno | Alta |
-| UC-03.5 | A | Substituir o TFC de uma candidatura | Aluno | Média |
-| UC-03.6 | A | Cancelar candidatura | Aluno | Alta |
-| UC-03.7 | A | Selecionar candidatos | Docente (proponente), Proponente externo, Coordenação | Alta |
-| UC-03.8 | A | Juntar alunos num TFC | Docente, Coordenação | Baixa |
-| UC-03.9 | A | Atribuir TFC e orientador | Coordenação | Alta |
-| UC-03.10 | A | Atualizar as listas de candidaturas após a atribuição | Plataforma | Alta |
-| UC-03.11 | A | Publicar atribuições | Coordenação | Alta |
-| UC-03.12 | A | Registar desistência | Aluno | Média |
-| UC-03.13 | A | Desatribuir TFC | Docente (orientador) | Média |
-| UC-04.1 | B | Registar repositório e atividades | Aluno, Docente (orientador) | Média |
-| UC-04.2 | B | Dissociar grupo | Docente (orientador), Coordenação | Baixa |
-| UC-04.3 | B | Pedir adiamento para a época de recurso | Aluno | Baixa |
-| UC-05.1 | C | Enviar relatório ao orientador | Aluno | Alta |
-| UC-05.2 | C | Validar relatório | Docente (orientador) | Alta |
-| UC-05.3 | C | Submeter entrega | Aluno | Alta |
-| UC-06.1 | C | Definir momentos de avaliação | Coordenação | Média |
-| UC-06.2 | C | Definir critérios de avaliação | Coordenação | Média |
-| UC-06.3 | C | Definir outro momento de avaliação | Coordenação | Baixa |
-| UC-06.4 | C | Constituir júri | Coordenação | Média |
-| UC-06.5 | C | Agendar defesas | Coordenação | Baixa |
-| UC-06.6 | C | Preencher formulário de avaliação | Docente (jurado) | Média |
-| UC-06.7 | C | Publicar resultados intercalares | Coordenação | Média |
-| UC-07.1 | C | Calcular a nota de cada momento | Coordenação | Média |
-| UC-07.2 | C | Calcular a nota final e a situação | Coordenação | Baixa |
-| UC-07.3 | C | Publicar resultados finais | Coordenação | Baixa |
-| UC-08.1 | C | Registar presenças em seminários | Organização de seminários | Baixa |
-| UC-08.2 | C | Registar resultado do DEISIFest | Coordenação | Baixa |
-| UC-09.1 | D | Consultar estado do TFC | Aluno, Docente | Alta |
-| UC-09.2 | D | Consultar avaliações | Aluno, Docente (orientador) | Média |
-| UC-09.3 | D | Consultar relatórios de gestão | Coordenação | Média |
-| UC-09.4 | D | Receber notificações | Todos (Plataforma envia) | Média |
+| UC | Grupo | Nome | Ator principal | Módulo | Prioridade |
+|---|---|---|---|---|---|
+| UC-01.1 | A | Definir calendário | Coordenação | 1 | Alta |
+| UC-01.2 | A | Gerir utilizadores e perfis | Coordenação, Administrador | 1 | Alta |
+| UC-01.3 | A | Gerir cursos e grupos de cursos | Coordenação | 1 | Alta |
+| UC-01.4 | A | Fechar o ano letivo | Coordenação | 3 | Média |
+| UC-01.5 | A | Importar dados da plataforma atual | Coordenação, Administrador | 1 | Alta |
+| UC-02.1 | A | Submeter proposta | Docente, Aluno, Proponente externo | 4 | Baixa |
+| UC-02.2 | A | Validar proposta | Coordenação | 4 | Baixa |
+| UC-02.3 | A | Rever proposta | Docente, Aluno, Proponente externo | 4 | Baixa |
+| UC-02.4 | A | Publicar proposta | Coordenação | 4 | Baixa |
+| UC-02.5 | A | Consultar propostas | Todos | 4 | Baixa |
+| UC-02.6 | A | Alterar proposta disponível | Docente (proponente) | 4 | Baixa |
+| UC-02.7 | A | Atualizar propostas disponíveis | Plataforma | 4 | Baixa |
+| UC-03.1 | A | Submeter candidatura individual | Aluno | 4 | Baixa |
+| UC-03.2 | A | Submeter candidatura em grupo | Aluno (submissor) | 4 | Baixa |
+| UC-03.3 | A | Confirmar candidatura em grupo | Aluno (colega) | 4 | Baixa |
+| UC-03.4 | A | Alterar a prioridade de uma candidatura | Aluno | 4 | Baixa |
+| UC-03.5 | A | Substituir o TFC de uma candidatura | Aluno | 4 | Baixa |
+| UC-03.6 | A | Cancelar candidatura | Aluno | 4 | Baixa |
+| UC-03.7 | A | Selecionar candidatos | Docente (proponente), Proponente externo, Coordenação | 4 | Baixa |
+| UC-03.8 | A | Juntar alunos num TFC | Docente, Coordenação | 4 | Baixa |
+| UC-03.9 | A | Atribuir TFC e orientador | Coordenação | 4 | Baixa |
+| UC-03.10 | A | Atualizar as listas de candidaturas após a atribuição | Plataforma | 4 | Baixa |
+| UC-03.11 | A | Publicar atribuições | Coordenação | 4 | Baixa |
+| UC-03.12 | A | Registar desistência | Aluno | 4 | Baixa |
+| UC-03.13 | A | Anular a atribuição do TFC | Docente (orientador) | 4 | Baixa |
+| UC-04.1 | B | Registar repositório e atividades | Aluno, Docente (orientador) | 3 | Média |
+| UC-04.2 | B | Dissociar grupo | Docente (orientador), Coordenação | 3 | Média |
+| UC-04.3 | B | Pedir adiamento para a época de recurso | Aluno | 3 | Média |
+| UC-05.1 | C | Enviar relatório ao orientador | Aluno | 2 | Alta |
+| UC-05.2 | C | Validar relatório | Docente (orientador) | 2 | Alta |
+| UC-05.3 | C | Submeter entrega | Aluno | 2 | Alta |
+| UC-06.1 | C | Definir momentos de avaliação | Coordenação | 2 | Alta |
+| UC-06.2 | C | Definir critérios de avaliação | Coordenação | 2 | Alta |
+| UC-06.3 | C | Definir outro momento de avaliação | Coordenação | 2 | Alta |
+| UC-06.4 | C | Constituir júri | Coordenação | 2 | Alta |
+| UC-06.5 | C | Agendar defesas | Coordenação | 2 | Alta |
+| UC-06.6 | C | Preencher formulário de avaliação | Docente (jurado) | 2 | Alta |
+| UC-06.7 | C | Publicar resultados intercalares | Coordenação | 2 | Alta |
+| UC-07.1 | C | Calcular a nota de cada momento | Coordenação | 3 | Média |
+| UC-07.2 | C | Calcular a nota final e a situação | Coordenação | 3 | Média |
+| UC-07.3 | C | Publicar resultados finais | Coordenação | 3 | Média |
+| UC-08.1 | C | Registar presenças em seminários | Organização de seminários | 3 | Média |
+| UC-08.2 | C | Registar resultado do DEISIFest | Coordenação | 3 | Média |
+| UC-09.1 | D | Consultar estado do TFC | Aluno, Docente | 2 | Alta |
+| UC-09.2 | D | Consultar avaliações | Aluno, Docente (orientador) | 3 | Média |
+| UC-09.3 | D | Consultar relatórios de gestão | Coordenação | 3 | Média |
+| UC-09.4 | D | Receber notificações | Todos (Plataforma envia) | 3 | Média |
 
-**Critério da prioridade** (proposta da equipa, a validar): *Alta* é o ciclo propostas → candidaturas → atribuição e o envio e validação do relatório, que estão em uso na fase atual do ano e são onde se concentram os resultados do inquérito; *Média* é o que é preciso até à AI2; *Baixa* é o que só é preciso no fim do ano letivo.
+**Critério da prioridade** (acordado entre o DEISI2256 e o DEISI2257): a prioridade segue a ordem dos **módulos de implementação**, que é a mesma no frontend e no backend. Dá-se prioridade ao que ainda pode ser usado neste ano letivo, para permitir testes em cenário real e uma versão Beta em paralelo com a plataforma atual.
+
+- *Alta* — módulos 1 e 2: a base do ano letivo, a importação dos dados da plataforma atual (UC-01.5), as entregas e a avaliação, e a página inicial com o estado do TFC (UC-09.1), o pedido mais frequente no inquérito.
+- *Média* — módulo 3: os resultados, as consultas, as notificações, o acompanhamento, os seminários e o fecho do ano, necessários para a versão Beta e para a 2.ª época de avaliação final.
+- *Baixa* — módulo 4: as propostas, as candidaturas e a atribuição. O ciclo deste ano já foi feito na plataforma atual, por isso este módulo fica para o fim ou para um TFC de continuidade.
+
+A prioridade indica a **ordem de implementação**, não a importância: as propostas e as candidaturas continuam a ser onde se concentram os resultados do inquérito, e os seus mockups já estão feitos.
 
 ---
 
@@ -451,16 +462,19 @@ systemBoundary MP01["MP-01 Configuração do ano letivo"]
     U013("UC-01.3\nGerir cursos e grupos de cursos")
     U014("UC-01.4\nFechar o ano letivo")
     U012("UC-01.2\nGerir utilizadores e perfis")
+    U015("UC-01.5\nImportar dados da plataforma atual")
 end
 MP01@{ type: package }
 CD -- U011
 CD -- U013
 CD -- U014
 CD -- U012
+CD -- U015
 AD -- U012
+AD -- U015
 ```
 
-Ordem: UC-01.1 a UC-01.3 no início do ano; UC-01.4 no fim, depois de publicados os resultados finais (UC-07.3).
+Ordem: UC-01.1 a UC-01.3 no início do ano; UC-01.5 uma vez, quando a nova plataforma entra em uso, para trazer os dados do ano em curso; UC-01.4 no fim, depois de publicados os resultados finais (UC-07.3).
 
 #### UC-01.1 Definir calendário
 - **Ator principal:** Coordenação.
@@ -555,6 +569,33 @@ Ordem: UC-01.1 a UC-01.3 no início do ano; UC-01.4 no fim, depois de publicados
 - **Regras:** a plataforma guarda todos os anos (Reunião 5, 28/10); o fecho passa os dados para um histórico consultável (Reunião 6, 04/11).
 - **Relações:** desencadeado por UC-07.3.
 
+#### UC-01.5 Importar dados da plataforma atual
+- **Ator principal:** Coordenação ou Administrador.
+- **Atores secundários:** nenhum.
+- **Objetivo:** trazer para a nova plataforma os dados do ano em curso que já estão na plataforma atual, para que as entregas e a avaliação deste ano possam ser feitas na nova plataforma.
+- **Evento:** entrada em uso da nova plataforma, antes da abertura das entregas na nova plataforma.
+- **Pré-condições:** perfil Coordenação ou Administrador; ano letivo criado (UC-01.1); cursos e grupos de cursos registados (UC-01.3); ficheiro de exportação da plataforma atual disponível.
+- **Fluxo principal:**
+  1. O ator escolhe o ficheiro de exportação da plataforma atual.
+  2. A plataforma lê os dados: alunos (número, curso, ECTS e UCs concluídas), docentes, entidades externas, inscrições na UC de TFC, TFC atribuídos (com os alunos, o orientador e o coorientador) e avaliações já feitas.
+  3. A plataforma verifica o formato, os duplicados e as referências (por exemplo, um curso ou um docente que não existe) e apresenta um resumo: registos novos, registos a atualizar e registos com erro.
+  4. O ator confirma.
+  5. A plataforma guarda os dados e regista a importação.
+- **Alternativas e exceções:** ficheiro com formato inválido → nada é importado; linhas com erro → não são importadas e ficam listadas, e o ator decide se importa as restantes; importação repetida → os registos que já existem são atualizados, sem duplicar.
+
+**Critérios de aceitação (casos de teste)**
+
+| Teste | Situação inicial | Passos | Resultado esperado |
+|---|---|---|---|
+| CT-01.5.1 | Ficheiro com 2 TFC atribuídos, cada um com o aluno e o orientador | O ator importa o ficheiro e confirma | Os 2 TFC ficam Em curso, ligados ao aluno e ao orientador certos |
+| CT-01.5.2 | Ficheiro com um TFC cujo orientador não existe na plataforma | O ator importa o ficheiro | A linha aparece no resumo como erro e não é importada; as restantes podem ser importadas |
+| CT-01.5.3 | Ficheiro já importado, com a nota de um aluno alterada | O ator importa o ficheiro outra vez | A nota é atualizada e não há alunos nem TFC duplicados |
+
+- **Pós-condições:** alunos, docentes e entidades externas registados com o perfil certo; TFC do ano no estado **Em curso**, com os alunos e os orientadores; avaliações anteriores disponíveis para consulta; importação registada (data, utilizador e número de registos).
+- **Regras:** a plataforma é construída de raiz, sem reaproveitar o código da atual (Reunião 7, 11/11), mas os dados do ano em curso são importados (planeamento por módulos, acordado com o DEISI2257); a importação não duplica registos; até à versão Beta, a plataforma atual continua a ser a de referência.
+- **Relações:** depois de UC-01.1 e UC-01.3; usa os perfis de UC-01.2; permite começar pelas entregas e pela avaliação (UC-05.1 a UC-06.7) sem passar pelo MP-02 e pelo MP-03.
+- **Notas:** o formato de exportação da plataforma atual ainda não está definido (lacuna 11).
+
 ### 5.2 MP-02 — Gestão de propostas
 
 ```mermaid
@@ -588,7 +629,7 @@ CD -- U024
 U024 ..> : include U027
 ```
 
-O aluno, o docente e o proponente externo são especializações do ator **Proponente** (seta de generalização). Ordem habitual: UC-02.1 → UC-02.2 → UC-02.4. Se a coordenação pedir alterações em UC-02.2, o proponente faz UC-02.3 e a proposta volta a UC-02.2. A publicação (UC-02.4) inclui a atualização automática das propostas disponíveis (UC-02.7), que também é incluída pela atribuição, pela desistência e pela desatribuição (secção 5.3). A alteração de uma proposta disponível pelo docente (UC-02.6) muda os dados da proposta, mas não o seu estado.
+O aluno, o docente e o proponente externo são especializações do ator **Proponente** (seta de generalização). Ordem habitual: UC-02.1 → UC-02.2 → UC-02.4. Se a coordenação pedir alterações em UC-02.2, o proponente faz UC-02.3 e a proposta volta a UC-02.2. A publicação (UC-02.4) inclui a atualização automática das propostas disponíveis (UC-02.7), que também é incluída pela atribuição, pela desistência e pela anulação da atribuição (secção 5.3). A alteração de uma proposta disponível pelo docente (UC-02.6) muda os dados da proposta, mas não o seu estado.
 
 #### UC-02.1 Submeter proposta
 - **Ator principal:** Proponente (Docente, Aluno ou Proponente externo).
@@ -737,7 +778,7 @@ O aluno, o docente e o proponente externo são especializações do ator **Propo
 - **Ator principal:** Plataforma (incluído em UC-02.4, UC-03.9, UC-03.12 e UC-03.13).
 - **Atores secundários:** nenhum.
 - **Objetivo:** manter a lista de propostas disponíveis para candidatura igual ao estado real das propostas.
-- **Evento:** uma proposta é publicada, atribuída ou libertada (desistência ou desatribuição).
+- **Evento:** uma proposta é publicada, atribuída ou libertada (desistência ou anulação da atribuição).
 - **Pré-condições:** a proposta existe no ano letivo em curso.
 - **Fluxo principal:**
   1. A plataforma recebe o evento e a proposta afetada.
@@ -751,7 +792,7 @@ O aluno, o docente e o proponente externo são especializações do ator **Propo
 |---|---|---|---|
 | CT-02.7.1 | Proposta X Disponível | O TFC X é atribuído (UC-03.9) | X fica Atribuída e deixa de estar entre as propostas disponíveis para candidatura |
 | CT-02.7.2 | TFC X Em curso; fase de candidaturas aberta | A desistência do aluno é validada (UC-03.12) | X fica Disponível e volta à lista de propostas para candidatura |
-| CT-02.7.3 | TFC X Em curso; fase de candidaturas fechada | A desatribuição é validada (UC-03.13) | X fica Disponível, mas os alunos não se podem candidatar; só a coordenação a pode atribuir |
+| CT-02.7.3 | TFC X Em curso; fase de candidaturas fechada | A anulação da atribuição é validada (UC-03.13) | X fica Disponível, mas os alunos não se podem candidatar; só a coordenação a pode atribuir |
 
 - **Pós-condições:** o estado de cada proposta e a lista de propostas disponíveis coincidem.
 - **Regras:** os estados e as transições são os da máquina de estados da proposta (secção 4.1 de 02); com a fase de candidaturas fechada, uma proposta libertada só é atribuída pela coordenação (P-03.12 de 02).
@@ -795,7 +836,7 @@ actor AL("Aluno")
 systemBoundary MP03b["MP-03 Seleção e atribuição"]
     U037("UC-03.7\nSelecionar candidatos")
     U038("UC-03.8\nJuntar alunos num TFC")
-    U0313("UC-03.13\nDesatribuir TFC")
+    U0313("UC-03.13\nAnular a atribuição do TFC")
     U039("UC-03.9\nAtribuir TFC e orientador")
     U0310("UC-03.10\nAtualizar listas de candidaturas")
     U0311("UC-03.11\nPublicar atribuições")
@@ -821,7 +862,7 @@ U0312 ..> : include U027
 U0313 ..> : include U027
 ```
 
-O primeiro diagrama tem as candidaturas e o segundo a seleção e a atribuição. A candidatura individual (UC-03.1) e a candidatura em grupo (UC-03.2) são extensões de *Submeter candidatura*; a candidatura em grupo inclui a confirmação pelo colega (UC-03.3). A atribuição (UC-03.9) inclui a atualização das listas dos outros candidatos (UC-03.10) e a atualização das propostas disponíveis (UC-02.7, do MP-02); a desistência (UC-03.12) e a desatribuição (UC-03.13) também incluem UC-02.7, porque devolvem a proposta às disponíveis. Juntar alunos num TFC (UC-03.8) inclui a atribuição. Num grupo, só o aluno que submete (submissor) faz UC-03.2 e UC-03.4 a UC-03.6. Ordem habitual: UC-03.1 ou UC-03.2 → UC-03.7 → UC-03.9 → UC-03.11.
+O primeiro diagrama tem as candidaturas e o segundo a seleção e a atribuição. A candidatura individual (UC-03.1) e a candidatura em grupo (UC-03.2) são extensões de *Submeter candidatura*; a candidatura em grupo inclui a confirmação pelo colega (UC-03.3). A atribuição (UC-03.9) inclui a atualização das listas dos outros candidatos (UC-03.10) e a atualização das propostas disponíveis (UC-02.7, do MP-02); a desistência (UC-03.12) e a anulação da atribuição (UC-03.13) também incluem UC-02.7, porque devolvem a proposta às disponíveis. Juntar alunos num TFC (UC-03.8) inclui a atribuição. Num grupo, só o aluno que submete (submissor) faz UC-03.2 e UC-03.4 a UC-03.6. Ordem habitual: UC-03.1 ou UC-03.2 → UC-03.7 → UC-03.9 → UC-03.11.
 
 **Lista de candidaturas** (secção 4.2 de 02): contém as candidaturas Pendentes e Ativas do aluno ou grupo, com prioridade de 1 a n, sem lacunas. Sempre que uma sai, as seguintes sobem uma posição. Num grupo, só o **submissor** cria, ordena, substitui e cancela; o **colega** confirma cada candidatura e consulta a lista.
 
@@ -943,7 +984,7 @@ O primeiro diagrama tem as candidaturas e o segundo a seleção e a atribuição
 | CT-03.5.2 | Candidaturas aos TFC A e B já na lista | O aluno tenta substituir A por B | Nada muda e a plataforma indica que B já está na lista |
 
 - **Pós-condições:** candidatura a A **Cancelada** (substituída); candidatura a B na mesma posição, com data e hora da troca, **Ativa** se for individual ou **Pendente** se for em grupo; número de candidaturas inalterado.
-- **Regras:** só na fase de candidaturas; um TFC atribuído não se troca sem ser primeiro desatribuído (UC-03.13) (orientador, email de 01/11). Ver a questão 2 de 02.
+- **Regras:** só na fase de candidaturas; um TFC atribuído não se troca sem anular primeiro a atribuição (UC-03.13) (orientador, email de 01/11). Ver a questão 2 de 02.
 - **Relações:** em grupo, a nova candidatura segue UC-03.3.
 
 #### UC-03.6 Cancelar candidatura
@@ -1112,14 +1153,14 @@ O primeiro diagrama tem as candidaturas e o segundo a seleção e a atribuição
 - **Relações:** include UC-02.7.
 - **Notas:** o mesmo padrão (pedido → parecer → validação) repete-se em UC-03.13, UC-04.2 e UC-04.3.
 
-#### UC-03.13 Desatribuir TFC
+#### UC-03.13 Anular a atribuição do TFC
 - **Ator principal:** Docente (orientador).
 - **Atores secundários:** Coordenação (valida).
 - **Objetivo:** desfazer uma atribuição.
-- **Evento:** o orientador pede a desatribuição.
+- **Evento:** o orientador pede a anulação da atribuição.
 - **Pré-condições:** TFC **Em curso**.
 - **Fluxo principal:**
-  1. O orientador pede a desatribuição e indica o motivo.
+  1. O orientador pede a anulação da atribuição e indica o motivo.
   2. A coordenação valida.
   3. A plataforma cancela o TFC, repõe a candidatura do aluno e atualiza as propostas disponíveis (UC-02.7).
 - **Alternativas e exceções:** a coordenação não valida → a atribuição mantém-se.
@@ -1128,11 +1169,11 @@ O primeiro diagrama tem as candidaturas e o segundo a seleção e a atribuição
 
 | Teste | Situação inicial | Passos | Resultado esperado |
 |---|---|---|---|
-| CT-03.13.1 | TFC Em curso; fase de candidaturas aberta | O orientador pede a desatribuição e a coordenação valida | O TFC fica Cancelado e a candidatura do aluno volta a Ativa |
-| CT-03.13.2 | TFC Em curso | O orientador pede a desatribuição e a coordenação recusa | O TFC continua Em curso |
+| CT-03.13.1 | TFC Em curso; fase de candidaturas aberta | O orientador pede a anulação da atribuição e a coordenação valida | O TFC fica Cancelado e a candidatura do aluno volta a Ativa |
+| CT-03.13.2 | TFC Em curso | O orientador pede a anulação da atribuição e a coordenação recusa | O TFC continua Em curso |
 
 - **Pós-condições:** TFC **Cancelado** e histórico guardado; proposta volta a **Disponível**; com a fase aberta, a candidatura do aluno volta a **Ativa** e pode ser alterada (UC-03.4 a UC-03.6); aluno, orientador e coordenação notificados.
-- **Regras:** um TFC atribuído só se altera depois de desatribuído; pedida pelo orientador e validada pela coordenação (orientador, email de 01/11). Ao contrário da desistência, não é pedida pelo aluno.
+- **Regras:** um TFC atribuído só se altera depois de anulada a atribuição; pedida pelo orientador e validada pela coordenação (orientador, email de 01/11). Ao contrário da desistência, não é pedida pelo aluno.
 - **Relações:** include UC-02.7.
 
 ## 6. Grupo B — Acompanhamento
@@ -1841,6 +1882,7 @@ Pontos que não estão definidos em 02, ou em que os documentos do projeto não 
 | 8 | O rascunho da avaliação (03) não está no P-06.6 | UC-06.6 |
 | 9 | Os registos da Reunião 7 não coincidem sobre os ficheiros: o do DEISI2257 diz que guardar os entregáveis só no GitHub, com o hash do commit, «não avança para já»; o do DEISI2256 regista-o como decisão. O 02 e o 03 seguem a pasta no servidor | UC-05.1, UC-05.3 |
 | 10 | A atualização das propostas disponíveis está repetida em P-02.4, P-03.9, P-03.12 e P-03.13. Nos casos de uso está num só, o UC-02.7; propõe-se acrescentá-la a 02 como P-02.7 | UC-02.4, UC-02.7, UC-03.9, UC-03.12, UC-03.13 |
+| 11 | Não está definido o formato de exportação dos dados da plataforma atual (que dados se conseguem exportar, em que formato e com que identificadores), nem como se tratam os dados que mudarem na plataforma atual depois da importação, enquanto as duas estão em uso | UC-01.5 |
 
 ## Referências
 
