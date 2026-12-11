@@ -1,0 +1,430 @@
+{
+  "info": {
+    "name": "DEISI2257 — API da plataforma de gestão de TFC",
+    "description": "Pedidos para testar a API do backend (Django REST Framework) de forma isolada, sem o frontend. Antes de correr, arrancar o backend (docker compose up) e carregar os dados de demonstração (python manage.py carregar_demo). A variável base_url aponta para o backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Estado do backend",
+      "item": [
+        {
+          "name": "Estado do backend e da base de dados",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/estado/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "estado",
+                ""
+              ]
+            },
+            "description": "Confirma que o backend responde e que a ligação ao PostgreSQL funciona."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Backend ok\", () => pm.expect(pm.response.json().backend).to.eql(\"ok\"));",
+                  "pm.test(\"Ligação ao PostgreSQL\", () => pm.expect(pm.response.json().base_de_dados).to.include(\"PostgreSQL\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Raiz da API",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                ""
+              ]
+            },
+            "description": "Lista os recursos disponíveis."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Tem cursos e propostas\", () => { const j = pm.response.json(); pm.expect(j).to.have.property(\"cursos\"); pm.expect(j).to.have.property(\"propostas\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Configuração (MP-01)",
+      "item": [
+        {
+          "name": "Listar cursos ativos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cursos/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos",
+                ""
+              ]
+            },
+            "description": "Cursos ativos (P-01.3)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Lista de cursos\", () => pm.expect(pm.response.json()).to.be.an(\"array\").that.is.not.empty);",
+                  "pm.test(\"Só cursos ativos\", () => pm.response.json().forEach(c => pm.expect(c.ativo).to.eql(true)));",
+                  "pm.collectionVariables.set(\"curso_id\", pm.response.json()[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalhe de um curso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cursos/{{curso_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cursos",
+                "{{curso_id}}",
+                ""
+              ]
+            },
+            "description": "Detalhe do primeiro curso da lista anterior."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Tem código e nome\", () => { const j = pm.response.json(); pm.expect(j).to.have.property(\"codigo\"); pm.expect(j).to.have.property(\"nome\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Propostas (MP-02, UC-02.5)",
+      "item": [
+        {
+          "name": "Listar temas disponíveis",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/propostas/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "propostas",
+                ""
+              ]
+            },
+            "description": "Propostas no estado Disponível, com o número de candidaturas na lista (P-02.5)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Só temas disponíveis\", () => pm.response.json().forEach(p => pm.expect(p.estado).to.eql(\"Disponível\")));",
+                  "pm.test(\"Tem o número de candidaturas\", () => pm.response.json().forEach(p => pm.expect(p).to.have.property(\"numero_candidaturas\")));",
+                  "if (pm.response.json().length) pm.collectionVariables.set(\"proposta_id\", pm.response.json()[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar por tecnologia",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/propostas/?tecnologia=Python",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "propostas",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tecnologia",
+                  "value": "Python"
+                }
+              ]
+            },
+            "description": "Filtro pedido por 42% dos alunos no inquérito."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Todos usam Python\", () => pm.response.json().forEach(p => pm.expect(p.tecnologias.map(t => t.toLowerCase())).to.include(\"python\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar por curso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/propostas/?curso=LEI",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "propostas",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "curso",
+                  "value": "LEI"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Todos são do curso LEI\", () => pm.response.json().forEach(p => pm.expect(p.cursos).to.include(\"LEI\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar por orientador",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/propostas/?orientador=Carla",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "propostas",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "orientador",
+                  "value": "Carla"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Orientador certo\", () => pm.response.json().forEach(p => pm.expect(p.orientador).to.include(\"Carla\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pesquisar por palavra-chave",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/propostas/?pesquisa=GitHub",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "propostas",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "pesquisa",
+                  "value": "GitHub"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"A palavra aparece no título ou na descrição\", () => pm.response.json().forEach(p => pm.expect((p.titulo + \" \" + p.descricao).toLowerCase()).to.include(\"github\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalhe de um tema",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/propostas/{{proposta_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "propostas",
+                "{{proposta_id}}",
+                ""
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta em JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Tem título, orientador e modalidade\", () => { const j = pm.response.json(); [\"titulo\", \"orientador\", \"modalidade\"].forEach(k => pm.expect(j).to.have.property(k)); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
