@@ -18,7 +18,7 @@ Planeamento até à 1ª entrega intercalar. Será revisto após cada reunião co
 | 28/10 – 04/12 | Mockups das páginas principais (candidaturas, seleção e avaliações) | Concluído (DEISI2256; validados na Reunião 10, com correções mínimas) |
 | 04/11 – 13/11 | Rever a lista de processos com as indicações da Reunião 6 | Concluído (ajustes da Reunião 7 em curso) |
 | 09/11 – 15/11 | Análise exploratória dos resultados | Concluído |
-| 09/11 – 29/11 | Levantamento de requisitos, use cases, user stories e modelo de dados | Concluído (modelo de dados e user stories vistos na Reunião 10; casos de uso do DEISI2256 a rever com o novo critério de prioridade) |
+| 09/11 – 29/11 | Levantamento de requisitos, use cases, user stories e modelo de dados | Concluído (modelo de dados visto na Reunião 10; user stories no relatório do DEISI2257; casos de uso do DEISI2256 a rever com o novo critério de prioridade) |
 | 11/11 – 29/11 | Proposta de arquitetura (frontend, backend e integração com o GitHub) e primeiro "Hello World" | Em curso (backend em Django; integração com o frontend feita; a ajustar à plataforma de publicação) |
 | 16/11 – 29/11 | Configuração do ambiente (contentores Docker) | Concluído (base de dados e backend) |
 | 11/11 – 06/12 | Redação do relatório da 1ª entrega e gravação do vídeo (máx. 2 min) | Relatório concluído e enviado ao orientador a 06/12; vídeo em curso |
@@ -513,8 +513,8 @@ Ordem proposta pelo orientador a 04/12 e aceite em conjunto com o DEISI2256: dar
 **Mockups (DEISI2256)**
 - O orientador reviu os mockups e considerou-os corretos; precisam apenas de correções mínimas.
 
-**Modelo de dados e user stories (DEISI2257)**
-- O orientador viu rapidamente o modelo de dados e as user stories e considerou que estavam bem.
+**Modelo de dados (DEISI2257)**
+- O orientador viu rapidamente o modelo de dados e considerou que estava bem.
 
 #### Decisões
 - Mockups validados, com correções mínimas.
@@ -522,3 +522,29 @@ Ordem proposta pelo orientador a 04/12 e aceite em conjunto com o DEISI2256: dar
 #### Próximos passos
 - [ ] Fazer as correções mínimas aos mockups (DEISI2256).
 - [ ] Enviar o relatório da 1ª entrega ao orientador até 06/12.
+
+### Reunião 11 — 09/12/2026
+
+**Tipo:** Reunião com o orientador
+**Participantes:** Prof. Luís Gomes (orientador), Tomás Cruz (DEISI2257) e o aluno do TFC DEISI2256.
+
+#### Pontos discutidos
+
+**Relatórios da 1ª entrega (DEISI2256 e DEISI2257)**
+- O orientador reviu os relatórios enviados a 06/12.
+- Os diagramas grandes (modelo de classes global e diagramas E-R) ficam no repositório público, com a ligação no relatório.
+- As secções que não se aplicam nesta entrega (Resultados e Conclusão) saem do relatório.
+- Em vez do manual técnico, a API é testada de forma isolada com uma coleção do Postman.
+- O relatório deve mostrar a comunicação entre o frontend e o backend e o planeamento num diagrama de Gantt.
+
+**Vídeo**
+- Um só vídeo para os dois TFC, com 1 a 2 minutos.
+
+#### Decisões
+- Aplicar as correções aos dois relatórios antes da entrega de 13/12.
+- O backend mostra os contentores, a API e o Postman; o frontend mostra a página em React ligada à API.
+
+#### Próximos passos
+- [x] Corrigir os relatórios e alinhá-los entre o DEISI2256 e o DEISI2257.
+- [ ] Gravar o vídeo e publicá-lo no YouTube.
+- [ ] Submeter o relatório em PDF na plataforma de TFC até 13/12.
